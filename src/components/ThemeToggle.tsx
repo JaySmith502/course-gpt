@@ -11,7 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 import { modeState } from "@/state/mode";
 
 export function ThemeToggle({
@@ -19,7 +19,7 @@ export function ThemeToggle({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const { setTheme } = useTheme();
-  const setMode = useSetRecoilState(modeState);
+  const setMode = useSetAtom(modeState);
   return (
     <div className={className} {...props}>
       <DropdownMenu>

@@ -18,11 +18,11 @@ type ConfirmChaptersProps = {
 
 function ConfirmChapters({ course }: ConfirmChaptersProps) {
   const [loading, setLoading] = React.useState(false);
-  const chapterRefs: Record<string, React.RefObject<ChapterCardHandler>> = {};
+  const chapterRefs: Record<string, React.RefObject<ChapterCardHandler | null>> = {};
 
   course.units.forEach((unit) => {
     unit.chapters.forEach((chapter) => {
-      chapterRefs[chapter.id] = React.useRef(null);
+      chapterRefs[chapter.id] = React.useRef<ChapterCardHandler>(null);
     });
   });
 

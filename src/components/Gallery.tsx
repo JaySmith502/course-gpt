@@ -2,7 +2,7 @@
 
 import { Chapter, Course, Unit } from "@prisma/client";
 import React, { useEffect } from "react";
-import { useRecoilState } from "recoil";
+import { useAtom } from "jotai";
 import { courseState } from "@/state/courses";
 import { Loader2 } from "lucide-react";
 import { galleryLoadingState } from "@/state/galleryLoading";
@@ -17,9 +17,9 @@ type courseProp = Course & {
 };
 
 export default function Gallery() {
-  const [courseList, setCourseList] = useRecoilState<any>(courseState);
+  const [courseList, setCourseList] = useAtom(courseState);
 
-  const [loading, setLoading] = useRecoilState(galleryLoadingState);
+  const [loading, setLoading] = useAtom(galleryLoadingState);
 
   const { mutate: getCourses } = useMutation({
     mutationFn: async () => {

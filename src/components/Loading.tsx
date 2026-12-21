@@ -1,10 +1,10 @@
 import { loadingState } from "@/state/loading";
 import { Loader2 } from "lucide-react";
 import React, { useEffect } from "react";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 
 export function Loading() {
-  const setIsLoading = useSetRecoilState(loadingState);
+  const setIsLoading = useSetAtom(loadingState);
 
   useEffect(() => {
     setTimeout(() => {

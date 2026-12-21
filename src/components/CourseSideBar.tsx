@@ -6,7 +6,7 @@ import Link from "next/link";
 import React from "react";
 import { ScrollShadow } from "@nextui-org/react";
 import clsx from "clsx";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { toggleState } from "@/state/toggleCourse";
 import { Separator } from "./ui/separator";
 
@@ -20,7 +20,7 @@ type CourseSideBarProps = {
 };
 
 function CourseSideBar({ course, currentChapterId }: CourseSideBarProps) {
-  const toggleValue = useRecoilValue(toggleState);
+  const toggleValue = useAtomValue(toggleState);
 
   return (
     <div

@@ -1,6 +1,3 @@
-import { atom } from "recoil";
+import { atom } from "jotai";
 
-export const galleryLoadingState = atom({
-  key: "galleryLoadingState", // unique ID (with respect to other atoms/selectors)
-  default: true, // default value (aka initial value)
-});
+export const galleryLoadingState = atom(true);

@@ -16,7 +16,7 @@ import { FeatureQuizSvg } from "../svg/feature";
 type AboutContentProps = {};
 
 export function AboutContent({}: AboutContentProps) {
-  const ref = useRef<any>();
+  const ref = useRef<any>(null);
   const isInview = useInView(ref, {
     margin: "0px 0px -300px 0px",
   });
