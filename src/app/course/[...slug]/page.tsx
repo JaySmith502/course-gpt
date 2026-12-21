@@ -7,12 +7,13 @@ import { redirect } from "next/navigation";
 import React from "react";
 
 type CoursePageProps = {
-  params: {
+  params: Promise<{
     slug: string[];
-  };
+  }>;
 };
 
-const CoursePage = async ({ params: { slug } }: CoursePageProps) => {
+const CoursePage = async ({ params }: CoursePageProps) => {
+  const { slug } = await params;
   const [courseId, unitIndexParam, chapterIndexParam] = slug;
 
   const course = await prisma.course.findUnique({

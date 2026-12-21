@@ -5,7 +5,7 @@ import { Chapter, Course, Unit } from "@prisma/client";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import clsx from "clsx";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { toggleState } from "@/state/toggleCourse";
 import { MainVideoSummary } from "./MainVideoSummary";
 
@@ -28,7 +28,7 @@ export function MiddleCourse({
 }: MiddleCourseProps) {
   const nextChapter = unit.chapters[chapterIndex + 1];
   const prevChapter = unit.chapters[chapterIndex - 1];
-  const toggleValue = useRecoilValue(toggleState);
+  const toggleValue = useAtomValue(toggleState);
 
   return (
     <div

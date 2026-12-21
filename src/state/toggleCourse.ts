@@ -1,6 +1,3 @@
-import { atom } from "recoil";
+import { atom } from "jotai";
 
-export const toggleState = atom({
-  key: "toggleState", // unique ID (with respect to other atoms/selectors)
-  default: "Video-page", // default value (aka initial value)
-});
+export const toggleState = atom("Video-page");

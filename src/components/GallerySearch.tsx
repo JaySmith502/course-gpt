@@ -17,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@nextui-org/react";
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 import { galleryLoadingState } from "@/state/galleryLoading";
 
 const searchSchema = z.object({
@@ -54,8 +54,8 @@ export default function GallerySearch() {
     },
   });
 
-  const setCourse = useSetRecoilState(courseState);
-  const setLoading = useSetRecoilState(galleryLoadingState);
+  const setCourse = useSetAtom(courseState);
+  const setLoading = useSetAtom(galleryLoadingState);
   async function onSubmit(values: z.infer<typeof searchSchema>) {
     setLoading(false);
     getCourses(values, {

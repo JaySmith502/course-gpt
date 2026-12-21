@@ -1,4 +1,4 @@
-import Background from "@/components/background/page";
+"use client";
 import React from "react";
 import dynamic from "next/dynamic";
 
@@ -9,7 +9,7 @@ const GallerySearch = dynamic(() => import("@/components/GallerySearch"), {
   ssr: false,
 });
 
-const GalleryPage = async () => {
+const GalleryPage = () => {
   return (
     <div className="py-auto mx-auto max-w-8xl">
       {/* <Background /> */}

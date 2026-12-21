@@ -16,10 +16,9 @@ import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 import { Form, FormControl, FormField, FormItem, FormLabel } from "./ui/form";
 import SubscriptionAction from "./SubscriptionAction";
-import { useRecoilState, useSetRecoilState } from "recoil";
+import { useAtom, useSetAtom } from "jotai";
 import { loadingState } from "@/state/loading";
 import { v4 as uuidv4 } from "uuid";
-import { useChat } from "ai/react";
 
 type CreateCourseFormProps = {
   isPro: boolean;
@@ -31,7 +30,7 @@ export function CreateCourseForm({ isPro }: CreateCourseFormProps) {
   const router = useRouter();
 
   // it is used for data fetching and do auto updating if something change on server side
-  const { mutate: createChapters, isLoading } = useMutation({
+  const { mutate: createChapters, isPending: isLoading } = useMutation({
     mutationFn: async ({ title, units }: Input) => {
       const response = await axios.post(
         "/api/course/createChapters",
@@ -57,7 +56,7 @@ export function CreateCourseForm({ isPro }: CreateCourseFormProps) {
     },
   });
 
-  const [loading, setLoading] = useRecoilState(loadingState);
+  const [loading, setLoading] = useAtom(loadingState);
 
   const { toast } = useToast();
 

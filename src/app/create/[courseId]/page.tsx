@@ -6,14 +6,13 @@ import { redirect } from "next/navigation";
 import React from "react";
 
 type CreateChaptersProps = {
-  params: {
+  params: Promise<{
     courseId: string;
-  };
+  }>;
 };
 
-const CreateChapters = async ({
-  params: { courseId },
-}: CreateChaptersProps) => {
+const CreateChapters = async ({ params }: CreateChaptersProps) => {
+  const { courseId } = await params;
   const session = await getAuthSession();
 
   if (!session?.user) {

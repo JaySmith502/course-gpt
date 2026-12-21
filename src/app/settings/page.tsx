@@ -1,5 +1,4 @@
 import { SubscriptionButton } from "@/components/SubscriptionButton";
-import Background from "@/components/background/page";
 import { checkSubscription } from "@/lib/subscription";
 import React from "react";
 

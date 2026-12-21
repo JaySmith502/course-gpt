@@ -5,7 +5,7 @@ import { Card, CardBody, ScrollShadow } from "@nextui-org/react";
 import { Chapter, Course, Unit } from "@prisma/client";
 import Image from "next/image";
 import Link from "next/link";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { courseState } from "@/state/courses";
 
 type GalleryCourseCardProps = {

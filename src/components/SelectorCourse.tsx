@@ -8,13 +8,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useSetRecoilState } from "recoil";
+import { useSetAtom } from "jotai";
 import { toggleState } from "@/state/toggleCourse";
 
 type SelectorCourseProps = {};
 
 export function SelectorCourse({}: SelectorCourseProps) {
-  const setToggleValue = useSetRecoilState(toggleState);
+  const setToggleValue = useSetAtom(toggleState);
 
   const changeState = (e: string) => {
     setToggleValue(e);

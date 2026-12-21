@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 import { Chapter, Question } from "@prisma/client";
 import React from "react";
 import { ChevronRight } from "lucide-react";
-import { useRecoilValue } from "recoil";
+import { useAtomValue } from "jotai";
 import { toggleState } from "@/state/toggleCourse";
 import clsx from "clsx";
 import { ScrollShadow } from "@nextui-org/react";
@@ -39,7 +39,7 @@ function QuizCard({ chapter }: QuizCardProps) {
     });
   }, [answer, questionState, chapter.questions]);
 
-  const toggleValue = useRecoilValue(toggleState);
+  const toggleValue = useAtomValue(toggleState);
 
   return (
     <div

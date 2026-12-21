@@ -24,7 +24,7 @@ const ChapterCard = React.forwardRef<ChapterCardHandler, ChapterCardProps>(
     const { toast } = useToast();
     const [success, setSuccess] = useState<boolean | null>(null);
 
-    const { mutate: getChapterinfo, isLoading } = useMutation({
+    const { mutate: getChapterinfo, isPending: isLoading } = useMutation({
       mutationFn: async () => {
         const response = await axios.post("/api/chapter/getInfo", {
           chapterId: chapter.id,
